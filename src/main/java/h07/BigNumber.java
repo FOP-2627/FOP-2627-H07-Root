@@ -45,7 +45,7 @@ public class BigNumber {
         }
         current = this;
         while (current.type != BitType.LSB) {
-
+            
         }
         return 0L;
     }
