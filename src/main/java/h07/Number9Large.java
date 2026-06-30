@@ -27,6 +27,19 @@ public class Number9Large {
         }
         return bigNumber;
     }
+    public long toLong() {
+        long result = 0;
+        int position = 0;
+        Number9Large iter = this;
+        while (iter != null) {
+            if (iter.bit) {
+                result |= (1L << position);
+            }
+            iter = iter.nextBits;
+            position++;
+        }
+        return result;
+    }
 
     private static Number9Large add_recursive_helper(Number9Large a, Number9Large b, boolean carry) {
         if (a == null && b == null) {

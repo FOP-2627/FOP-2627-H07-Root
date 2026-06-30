@@ -13,13 +13,13 @@ public class Main {
     public static void main(String[] args) {
         Number9Large a = Number9Large.fromLong(7);
         Number9Large b = Number9Large.fromLong(3);
-        System.out.println("a: " + a);
-        System.out.println("b: " + b);
+        System.out.println("a: " + a.toLong());
+        System.out.println("b: " + b.toLong());
 
         Number9Large sum = a.add_recursive(b);
-        System.out.println("Sum: " + sum);
-
+        System.out.println("Sum: " + sum.toLong());
+        
         Number9Large product = a.multiply_iterative(b);
-        System.out.println("Product: " + product);
+        System.out.println("Product: " + product.toLong());
     }
 }
