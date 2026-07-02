@@ -1,8 +1,15 @@
 package h07;
 
 public class Number9Large {
-    // LSB is first!
+    /**
+     * The bit value of this node, if this is the root node it is the least
+     * significant bit (LSB first).
+     */
     public final boolean bit;
+    /**
+     * The next more significant bit in this number, must be null if its the most
+     * significant bit of the number, ensuring no leading 0's exist in the number
+     */
     public Number9Large nextBits;
 
     public Number9Large(boolean bit) {
@@ -15,22 +22,27 @@ public class Number9Large {
         this.nextBits = nextBits;
     }
 
-    // conversion shit will possibly be removed or shit
+    /**
+     * helper function to get the bit at a specific index of a long value
+     * used in the construction of a Number9Large value from a long value
+     * 
+     * @param value the long value to get the bit from
+     * @param index the index of the bit to get, 0 is the least significant bit
+     * @return the bit at the specified index of the long value
+     */
     private static boolean getBit(long value, int index) {
         return ((value >> index) & 1) != 0;
     }
 
+    /**
+     * generates a {@code Number9Large} value from a long value, the msb of the long
+     * value will be the msb of the generated Number9Large value
+     * ensuring no leading 0's exist in the generated Number9Large value
+     * 
+     * @param value the long value to convert
+     * @return the generated Number9Large value
+     */
     public static Number9Large fromLong(long value) {
-        Number9Large bigNumber = null;
-        for (int i = 63; i >= 0; i--) {
-            bigNumber = new Number9Large(getBit(value, i), bigNumber);
-        }
-        return bigNumber;
-    }
-
-    // identically to the previous function this will generate a Number9Large value,
-    // however it will immediately stop once it hit the msb of the long value
-    public static Number9Large fromLongTrucated(long value) {
         int indexOfValueMSB = 63;
         while (indexOfValueMSB >= 0 && !getBit(value, indexOfValueMSB)) {
             indexOfValueMSB--;
@@ -165,11 +177,44 @@ public class Number9Large {
         return multiply_recursive_helper(this, other);
     }
 
+    /*
+     * no longer needed
+     * 
+     * private static boolean check_not_zero(Number9Large number) {
+     * if (number == null) {
+     * return false;
+     * }
+     * 
+     * Number9Large iter = number;
+     * while (iter != null) {
+     * if (iter.bit) {
+     * return true;
+     * }
+     * iter = iter.nextBits;
+     * }
+     * return false;
+     * }
+     */
+    // fast exponentiation
+    public Number9Large pow_iterative(Number9Large exponent) {
+        Number9Large base = this;
+        Number9Large result = new Number9Large(true); // Initialize result as 1
+
+        Number9Large expIter = exponent;
+
+        while (expIter != null) {
+            if (expIter.bit) {
+                result = result.multiply_iterative(base);
+            }
+            base = base.multiply_iterative(base);
+            expIter = shiftRight(expIter);
+        }
+
+        return result;
+    }
+
     @Override
     public String toString() {
-        if (nextBits == null) {
-            return "" + (bit ? 1 : 0);
-        }
-        return "" + nextBits + (bit ? 1 : 0);
+        return Utils.toBinaryString_helper(this) + " (decimal: " + Utils.toDecimalString_helper(this) + ")";
     }
 }
