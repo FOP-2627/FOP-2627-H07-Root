@@ -31,14 +31,14 @@ public class Main {
         System.out.println("Fast exponentiation (iterative): " + fastexp);
 
         Number9Large[] coefficients = {
-                Number9Large.fromLong(1),  // Coefficient for x^0
-                Number9Large.fromLong(2),  // Coefficient for x^1
-                Number9Large.fromLong(3)   // Coefficient for x^2
+                Number9Large.fromLong(1), // Coefficient for x^0
+                Number9Large.fromLong(2), // Coefficient for x^1
+                Number9Large.fromLong(3) // Coefficient for x^2
         };
         Number9Large[] exponents = {
-                Number9Large.fromLong(0),  // Exponent for x^0
-                Number9Large.fromLong(1),  // Exponent for x^1
-                Number9Large.fromLong(2)   // Exponent for x^2
+                Number9Large.fromLong(0), // Exponent for x^0
+                Number9Large.fromLong(1), // Exponent for x^1
+                Number9Large.fromLong(2) // Exponent for x^2
         };
 
         Number9Large polynomialResult = a.evaluateArbitraryPolynomial(coefficients, exponents);
