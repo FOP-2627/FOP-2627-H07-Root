@@ -25,7 +25,7 @@ public class Number9Large {
     /**
      * helper function to get the bit at a specific index of a long value
      * used in the construction of a Number9Large value from a long value
-     * 
+     *
      * @param value the long value to get the bit from
      * @param index the index of the bit to get, 0 is the least significant bit
      * @return the bit at the specified index of the long value
@@ -38,7 +38,7 @@ public class Number9Large {
      * generates a {@code Number9Large} value from a long value, the msb of the long
      * value will be the msb of the generated Number9Large value
      * ensuring no leading 0's exist in the generated Number9Large value
-     * 
+     *
      * @param value the long value to convert
      * @return the generated Number9Large value
      */
@@ -69,7 +69,7 @@ public class Number9Large {
     }
 
     // rippel carry adder
-    private static Number9Large add_recursive_helper(Number9Large a, Number9Large b, boolean carry) {
+    private static Number9Large addRecursiveHelper(Number9Large a, Number9Large b, boolean carry) {
         if (a == null && b == null) {
             return carry ? new Number9Large(true) : null;
         }
@@ -78,7 +78,7 @@ public class Number9Large {
         boolean sum = bitA ^ bitB ^ carry;
         boolean newCarry = (bitA && bitB) || (bitA && carry) || (bitB && carry);
 
-        Number9Large next = add_recursive_helper(
+        Number9Large next = addRecursiveHelper(
                 a != null ? a.nextBits : null,
                 b != null ? b.nextBits : null,
                 newCarry);
@@ -86,13 +86,13 @@ public class Number9Large {
         return new Number9Large(sum, next);
     }
 
-    public Number9Large add_recursive(Number9Large other) {
-        return add_recursive_helper(this, other, false);
+    public Number9Large addRecursive(Number9Large other) {
+        return addRecursiveHelper(this, other, false);
     }
 
     // note for task iterative, the tail, aka nextBits must be modified unlike with
     // recursion where its immutable
-    public Number9Large add_iterative(Number9Large other) {
+    public Number9Large addIterative(Number9Large other) {
         Number9Large resultHead = null;
         Number9Large resultTail = null;
 
@@ -141,7 +141,7 @@ public class Number9Large {
         return number.nextBits;
     }
 
-    public Number9Large multiply_iterative(Number9Large other) {
+    public Number9Large multiplyIterative(Number9Large other) {
         Number9Large multiplier = other;
         Number9Large multiplicand = this;
 
@@ -149,7 +149,7 @@ public class Number9Large {
         while (multiplier != null) {
             if (multiplier.bit) {
                 result = result == null ? multiplicand
-                        : add_recursive_helper(result, multiplicand, false);
+                        : addRecursiveHelper(result, multiplicand, false);
             }
             multiplicand = shiftLeft(multiplicand);
             multiplier = shiftRight(multiplier);
@@ -158,33 +158,33 @@ public class Number9Large {
         return result;
     }
 
-    private static Number9Large multiply_recursive_helper(Number9Large multiplicand, Number9Large multiplier) {
+    private static Number9Large multiplyRecursiveHelper(Number9Large multiplicand, Number9Large multiplier) {
         if (multiplier == null) {
             return null;
         }
 
         Number9Large partialProduct = multiplier.bit ? multiplicand : null;
 
-        return add_recursive_helper(partialProduct,
+        return addRecursiveHelper(partialProduct,
                 shiftLeft(
-                        multiply_recursive_helper(
+                        multiplyRecursiveHelper(
                                 multiplicand,
                                 shiftRight(multiplier))),
                 false);
     }
 
-    public Number9Large multiply_recursive(Number9Large other) {
-        return multiply_recursive_helper(this, other);
+    public Number9Large multiplyRecursive(Number9Large other) {
+        return multiplyRecursiveHelper(this, other);
     }
 
     /*
      * no longer needed
-     * 
+     *
      * private static boolean check_not_zero(Number9Large number) {
      * if (number == null) {
      * return false;
      * }
-     * 
+     *
      * Number9Large iter = number;
      * while (iter != null) {
      * if (iter.bit) {
@@ -196,7 +196,7 @@ public class Number9Large {
      * }
      */
     // fast exponentiation
-    public Number9Large pow_iterative(Number9Large exponent) {
+    public Number9Large powIterative(Number9Large exponent) {
         Number9Large base = this;
         Number9Large result = new Number9Large(true); // Initialize result as 1
 
@@ -204,9 +204,9 @@ public class Number9Large {
 
         while (expIter != null) {
             if (expIter.bit) {
-                result = result.multiply_iterative(base);
+                result = result.multiplyIterative(base);
             }
-            base = base.multiply_iterative(base);
+            base = base.multiplyIterative(base);
             expIter = shiftRight(expIter);
         }
 
