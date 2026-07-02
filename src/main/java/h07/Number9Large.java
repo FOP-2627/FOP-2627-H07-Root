@@ -21,7 +21,7 @@ public class Number9Large {
 
     /**
      * Constructor creating a {@code Number9Large} node with a specified bit value.
-     * 
+     *
      * @param bit the bit value of this node
      */
     @DoNotTouch
@@ -33,7 +33,7 @@ public class Number9Large {
     /**
      * Constructor creating a {@code Number9Large} node with a specified bit value
      * and a reference to the next more significant bit.
-     * 
+     *
      * @param bit      the bit value of this node
      * @param nextBits the next more significant bit in this number
      */
@@ -79,7 +79,7 @@ public class Number9Large {
 
     /**
      * Converts this {@code Number9Large} value to a long value.
-     * 
+     *
      * @return the long value representing the number
      * @implNote This method assumes that the {@code Number9Large} value can be
      *           represented within the range of a long. If the value exceeds this
@@ -102,7 +102,7 @@ public class Number9Large {
 
     /**
      * A recursive helper method to add two {@code Number9Large} values.
-     * 
+     *
      * @param a     the first number
      * @param b     the second number
      * @param carry the carry bit from the previous addition
@@ -133,7 +133,7 @@ public class Number9Large {
 
     /**
      * Adds two {@code Number9Large} values iteratively.
-     * 
+     *
      * @param other the second number
      * @return the sum of the two numbers
      */
@@ -181,7 +181,7 @@ public class Number9Large {
     /**
      * Shifts the given {@code Number9Large} value to the left by one bit, by adding
      * a new least significant bit (LSB) with a value of 0.
-     * 
+     *
      * @param number the number to shift
      * @return the shifted number
      */
@@ -194,7 +194,7 @@ public class Number9Large {
      * Shifts the given {@code Number9Large} value to the right by one bit, by
      * removing the least significant bit (LSB).
      * If the number is null, it returns null.
-     * 
+     *
      * @param number the number to shift
      * @return the shifted number
      */
@@ -209,7 +209,7 @@ public class Number9Large {
     /**
      * Multiplies two {@code Number9Large} values iteratively, using the
      * shift-and-add method.
-     * 
+     *
      * @param other the number to multiply with
      * @return the product of the two numbers
      */
@@ -234,7 +234,7 @@ public class Number9Large {
     /**
      * A recursive helper method to multiply two {@code Number9Large} values, using
      * the shift-and-add method.
-     * 
+     *
      * @param multiplicand the number to be multiplied
      * @param multiplier   the number to multiply with
      * @return the product of the two numbers
@@ -258,7 +258,7 @@ public class Number9Large {
     /**
      * Multiplies two {@code Number9Large} values recursively, using the
      * shift-and-add method.
-     * 
+     *
      * @param other the number to multiply with
      * @return the product of the two numbers
      */
@@ -286,7 +286,7 @@ public class Number9Large {
                 result = result.multiplyIterative(base);
             }
             base = base.multiplyIterative(base);
-            expIter = shiftRight(expIter);
+            expIter = expIter.nextBits;
         }
 
         return result;
