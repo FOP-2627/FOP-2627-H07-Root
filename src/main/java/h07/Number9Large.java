@@ -195,7 +195,12 @@ public class Number9Large {
      * return false;
      * }
      */
-    // fast exponentiation
+    
+    /**
+     * 
+     * @param exponent
+     * @return
+     */
     public Number9Large powIterative(Number9Large exponent) {
         Number9Large base = this;
         Number9Large result = new Number9Large(true); // Initialize result as 1
@@ -213,6 +218,25 @@ public class Number9Large {
         return result;
     }
 
+    /**
+     * Evaluates a polynomial with arbitrary coefficients and exponents at the current Number9Large value.
+     *
+     * @param coefficients an array of Number9Large representing the coefficients of the polynomial
+     * @param exponents    an array of Number9Large representing the exponents of the polynomial
+     * @return a Number9Large representing the evaluated result of the polynomial
+     */
+    public Number9Large evaluateArbitraryPolynomial(Number9Large[] coefficients, Number9Large[] exponents) {
+        Number9Large result = null;
+        for (int i = 0; i < coefficients.length; i++) {
+            Number9Large termValue = coefficients[i].multiplyIterative(this.powIterative(exponents[i]));
+            result = result == null ? termValue : result.addIterative(termValue);
+        }
+        return result;
+    }
+
+    /**
+     * Returns a string representation of the Number9Large value in binary format, along with its decimal equivalent.
+     */
     @Override
     public String toString() {
         return Utils.toBinaryString_helper(this) + " (decimal: " + Utils.toDecimalString_helper(this) + ")";

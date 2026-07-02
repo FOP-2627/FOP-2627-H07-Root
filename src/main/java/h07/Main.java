@@ -25,23 +25,21 @@ public class Main {
         Number9Large product_rec = a.multiplyRecursive(b);
         System.out.println("Product (recursive): " + product_rec);
 
-        // additional testing code handling inequal truncation of a and b
-        Number9Large c = Number9Large.fromLong(3);
-        System.out.println("c (truncated): " + c);
-        System.out.println("c (truncated binary): " + c);
-
-        Number9Large sum_trunc = a.addRecursive(c);
-        System.out.println("Sum (truncated): " + sum_trunc);
-        Number9Large sum_trunc_it = a.addIterative(c);
-        System.out.println("Sum (truncated, iterative): " + sum_trunc_it);
-
-        Number9Large product_trunc = a.multiplyIterative(c);
-        System.out.println("Product (truncated): " + product_trunc);
-        Number9Large product_trunc_rec = a.multiplyRecursive(c);
-        System.out.println("Product (truncated, recursive): " + product_trunc_rec);
-
         Number9Large fastexp = a.powIterative(b);
         System.out.println("Fast exponentiation (iterative): " + fastexp);
 
+        Number9Large[] coefficients = {
+                Number9Large.fromLong(1),  // Coefficient for x^0
+                Number9Large.fromLong(2),  // Coefficient for x^1
+                Number9Large.fromLong(3)   // Coefficient for x^2
+        };
+        Number9Large[] exponents = {
+                Number9Large.fromLong(0),  // Exponent for x^0
+                Number9Large.fromLong(1),  // Exponent for x^1
+                Number9Large.fromLong(2)   // Exponent for x^2
+        };
+
+        Number9Large polynomialResult = a.evaluateArbitraryPolynomial(coefficients, exponents);
+        System.out.println("Polynomial evaluation result: " + polynomialResult);
     }
 }
