@@ -1,15 +1,22 @@
 package h07;
 
+import org.tudalgo.algoutils.student.annotation.*;
+
+/**
+ * A class representing a large number using a linked list of bits.
+ */
 public class Number9Large {
     /**
      * The bit value of this node, if this is the root node it is the least
      * significant bit (LSB first).
      */
+    @DoNotTouch
     public final boolean bit;
     /**
      * The next more significant bit in this number, must be null if its the most
      * significant bit of the number, ensuring no leading 0's exist in the number
      */
+    @DoNotTouch
     public Number9Large nextBits;
 
     /**
@@ -17,6 +24,7 @@ public class Number9Large {
      * 
      * @param bit the bit value of this node
      */
+    @DoNotTouch
     public Number9Large(boolean bit) {
         this.bit = bit;
         this.nextBits = null;
@@ -29,6 +37,7 @@ public class Number9Large {
      * @param bit      the bit value of this node
      * @param nextBits the next more significant bit in this number
      */
+    @DoNotTouch
     public Number9Large(boolean bit, Number9Large nextBits) {
         this.bit = bit;
         this.nextBits = nextBits;
@@ -42,6 +51,7 @@ public class Number9Large {
      * @param index the index of the bit to get, 0 is the least significant bit
      * @return the bit at the specified index of the long value
      */
+    @DoNotTouch
     private static boolean getBit(long value, int index) {
         return ((value >> index) & 1) != 0;
     }
@@ -54,6 +64,7 @@ public class Number9Large {
      * @param value the long value to convert
      * @return the generated {@code Number9Large} value
      */
+    @DoNotTouch
     public static Number9Large fromLong(long value) {
         int indexOfValueMSB = 63;
         while (indexOfValueMSB >= 0 && !getBit(value, indexOfValueMSB)) {
@@ -74,6 +85,7 @@ public class Number9Large {
      *           represented within the range of a long. If the value exceeds this
      *           range, the result may be incorrect.
      */
+    @DoNotTouch
     public long toLong() {
         long result = 0;
         int position = 0;
@@ -96,6 +108,7 @@ public class Number9Large {
      * @param carry the carry bit from the previous addition
      * @return the sum of the two numbers
      */
+    @SolutionOnly
     private static Number9Large addRecursiveHelper(Number9Large a, Number9Large b, boolean carry) {
         if (a == null && b == null) {
             return carry ? new Number9Large(true) : null;
@@ -113,6 +126,7 @@ public class Number9Large {
         return new Number9Large(sum, next);
     }
 
+    @StudentImplementationRequired
     public Number9Large addRecursive(Number9Large other) {
         return addRecursiveHelper(this, other, false);
     }
@@ -123,6 +137,7 @@ public class Number9Large {
      * @param other the second number
      * @return the sum of the two numbers
      */
+    @StudentImplementationRequired
     public Number9Large addIterative(Number9Large other) {
         // note for task iterative, the tail, aka nextBits must be modified unlike with
         // recursion where its immutable
@@ -170,6 +185,7 @@ public class Number9Large {
      * @param number the number to shift
      * @return the shifted number
      */
+    @SolutionOnly
     private static Number9Large shiftLeft(Number9Large number) {
         return new Number9Large(false, number);
     }
@@ -182,6 +198,7 @@ public class Number9Large {
      * @param number the number to shift
      * @return the shifted number
      */
+    @SolutionOnly
     private static Number9Large shiftRight(Number9Large number) {
         if (number == null) {
             return null;
@@ -196,6 +213,7 @@ public class Number9Large {
      * @param other the number to multiply with
      * @return the product of the two numbers
      */
+    @StudentImplementationRequired
     public Number9Large multiplyIterative(Number9Large other) {
         Number9Large multiplier = other;
         Number9Large multiplicand = this;
@@ -221,6 +239,7 @@ public class Number9Large {
      * @param multiplier   the number to multiply with
      * @return the product of the two numbers
      */
+    @SolutionOnly
     private static Number9Large multiplyRecursiveHelper(Number9Large multiplicand, Number9Large multiplier) {
         if (multiplier == null) {
             return null;
@@ -243,6 +262,7 @@ public class Number9Large {
      * @param other the number to multiply with
      * @return the product of the two numbers
      */
+    @StudentImplementationRequired
     public Number9Large multiplyRecursive(Number9Large other) {
         return multiplyRecursiveHelper(this, other);
     }
@@ -254,6 +274,7 @@ public class Number9Large {
      * @param exponent the exponent to raise the base to
      * @return the result of raising the base to the power of the exponent
      */
+    @DoNotTouch
     public Number9Large pow(Number9Large exponent) {
         Number9Large base = this;
         Number9Large result = new Number9Large(true); // Initialize result as 1
@@ -282,6 +303,7 @@ public class Number9Large {
      * @return a {@code Number9Large} representing the evaluated result of the
      *         polynomial
      */
+    @StudentImplementationRequired
     public Number9Large evaluateArbitraryPolynomial(Number9Large[] coefficients, Number9Large[] exponents) {
         Number9Large result = null;
         for (int i = 0; i < coefficients.length; i++) {
@@ -296,6 +318,7 @@ public class Number9Large {
      * format, along with its decimal equivalent.
      * This may be useful for debugging and visualization purposes.
      */
+    @DoNotTouch
     @Override
     public String toString() {
         return Utils.n9lToBinaryString(this) + " (decimal: " + Utils.n9lToDecimalString(this) + ")";

@@ -1,7 +1,13 @@
 package h07;
 
 import java.util.ArrayList;
+import org.tudalgo.algoutils.student.annotation.*;
 
+/**
+ * A utility class providing methods to convert Number9Large instances to their
+ * binary and decimal string representations.
+ */
+@DoNotTouch
 public class Utils {
     /**
      * Converts a Number9Large instance to its binary string representation.
