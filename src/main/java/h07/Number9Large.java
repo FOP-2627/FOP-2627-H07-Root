@@ -12,11 +12,23 @@ public class Number9Large {
      */
     public Number9Large nextBits;
 
+    /**
+     * Constructor creating a {@code Number9Large} node with a specified bit value.
+     * 
+     * @param bit the bit value of this node
+     */
     public Number9Large(boolean bit) {
         this.bit = bit;
         this.nextBits = null;
     }
 
+    /**
+     * Constructor creating a {@code Number9Large} node with a specified bit value
+     * and a reference to the next more significant bit.
+     * 
+     * @param bit      the bit value of this node
+     * @param nextBits the next more significant bit in this number
+     */
     public Number9Large(boolean bit, Number9Large nextBits) {
         this.bit = bit;
         this.nextBits = nextBits;
@@ -24,7 +36,7 @@ public class Number9Large {
 
     /**
      * helper function to get the bit at a specific index of a long value
-     * used in the construction of a Number9Large value from a long value
+     * used in the construction of a {@code Number9Large} value from a long value
      *
      * @param value the long value to get the bit from
      * @param index the index of the bit to get, 0 is the least significant bit
@@ -36,11 +48,11 @@ public class Number9Large {
 
     /**
      * generates a {@code Number9Large} value from a long value, the msb of the long
-     * value will be the msb of the generated Number9Large value
-     * ensuring no leading 0's exist in the generated Number9Large value
+     * value will be the msb of the generated {@code Number9Large} value
+     * ensuring no leading 0's exist in the generated {@code Number9Large} value
      *
      * @param value the long value to convert
-     * @return the generated Number9Large value
+     * @return the generated {@code Number9Large} value
      */
     public static Number9Large fromLong(long value) {
         int indexOfValueMSB = 63;
@@ -54,6 +66,14 @@ public class Number9Large {
         return bigNumber;
     }
 
+    /**
+     * Converts this {@code Number9Large} value to a long value.
+     * 
+     * @return the long value representing the number
+     * @implNote This method assumes that the {@code Number9Large} value can be
+     *           represented within the range of a long. If the value exceeds this
+     *           range, the result may be incorrect.
+     */
     public long toLong() {
         long result = 0;
         int position = 0;
@@ -68,7 +88,14 @@ public class Number9Large {
         return result;
     }
 
-    // rippel carry adder
+    /**
+     * A recursive helper method to add two {@code Number9Large} values.
+     * 
+     * @param a     the first number
+     * @param b     the second number
+     * @param carry the carry bit from the previous addition
+     * @return the sum of the two numbers
+     */
     private static Number9Large addRecursiveHelper(Number9Large a, Number9Large b, boolean carry) {
         if (a == null && b == null) {
             return carry ? new Number9Large(true) : null;
@@ -90,9 +117,16 @@ public class Number9Large {
         return addRecursiveHelper(this, other, false);
     }
 
-    // note for task iterative, the tail, aka nextBits must be modified unlike with
-    // recursion where its immutable
+    /**
+     * Adds two {@code Number9Large} values iteratively.
+     * 
+     * @param other the second number
+     * @return the sum of the two numbers
+     */
     public Number9Large addIterative(Number9Large other) {
+        // note for task iterative, the tail, aka nextBits must be modified unlike with
+        // recursion where its immutable
+
         Number9Large resultHead = null;
         Number9Large resultTail = null;
 
@@ -129,11 +163,25 @@ public class Number9Large {
         return resultHead;
     }
 
-    // shift and add multiplication
+    /**
+     * Shifts the given {@code Number9Large} value to the left by one bit, by adding
+     * a new least significant bit (LSB) with a value of 0.
+     * 
+     * @param number the number to shift
+     * @return the shifted number
+     */
     private static Number9Large shiftLeft(Number9Large number) {
         return new Number9Large(false, number);
     }
 
+    /**
+     * Shifts the given {@code Number9Large} value to the right by one bit, by
+     * removing the least significant bit (LSB).
+     * If the number is null, it returns null.
+     * 
+     * @param number the number to shift
+     * @return the shifted number
+     */
     private static Number9Large shiftRight(Number9Large number) {
         if (number == null) {
             return null;
@@ -141,6 +189,13 @@ public class Number9Large {
         return number.nextBits;
     }
 
+    /**
+     * Multiplies two {@code Number9Large} values iteratively, using the
+     * shift-and-add method.
+     * 
+     * @param other the number to multiply with
+     * @return the product of the two numbers
+     */
     public Number9Large multiplyIterative(Number9Large other) {
         Number9Large multiplier = other;
         Number9Large multiplicand = this;
@@ -158,6 +213,14 @@ public class Number9Large {
         return result;
     }
 
+    /**
+     * A recursive helper method to multiply two {@code Number9Large} values, using
+     * the shift-and-add method.
+     * 
+     * @param multiplicand the number to be multiplied
+     * @param multiplier   the number to multiply with
+     * @return the product of the two numbers
+     */
     private static Number9Large multiplyRecursiveHelper(Number9Large multiplicand, Number9Large multiplier) {
         if (multiplier == null) {
             return null;
@@ -173,35 +236,25 @@ public class Number9Large {
                 false);
     }
 
+    /**
+     * Multiplies two {@code Number9Large} values recursively, using the
+     * shift-and-add method.
+     * 
+     * @param other the number to multiply with
+     * @return the product of the two numbers
+     */
     public Number9Large multiplyRecursive(Number9Large other) {
         return multiplyRecursiveHelper(this, other);
     }
 
-    /*
-     * no longer needed
-     *
-     * private static boolean check_not_zero(Number9Large number) {
-     * if (number == null) {
-     * return false;
-     * }
-     *
-     * Number9Large iter = number;
-     * while (iter != null) {
-     * if (iter.bit) {
-     * return true;
-     * }
-     * iter = iter.nextBits;
-     * }
-     * return false;
-     * }
-     */
-    
     /**
-     * 
-     * @param exponent
-     * @return
+     * Raises the current {@code Number9Large} value to the power of the specified
+     * exponent.
+     *
+     * @param exponent the exponent to raise the base to
+     * @return the result of raising the base to the power of the exponent
      */
-    public Number9Large powIterative(Number9Large exponent) {
+    public Number9Large pow(Number9Large exponent) {
         Number9Large base = this;
         Number9Large result = new Number9Large(true); // Initialize result as 1
 
@@ -219,26 +272,32 @@ public class Number9Large {
     }
 
     /**
-     * Evaluates a polynomial with arbitrary coefficients and exponents at the current Number9Large value.
+     * Evaluates a polynomial with arbitrary coefficients and exponents at the
+     * current {@code Number9Large} value.
      *
-     * @param coefficients an array of Number9Large representing the coefficients of the polynomial
-     * @param exponents    an array of Number9Large representing the exponents of the polynomial
-     * @return a Number9Large representing the evaluated result of the polynomial
+     * @param coefficients an array of {@code Number9Large} representing the
+     *                     coefficients of the polynomial
+     * @param exponents    an array of {@code Number9Large} representing the
+     *                     exponents of the polynomial
+     * @return a {@code Number9Large} representing the evaluated result of the
+     *         polynomial
      */
     public Number9Large evaluateArbitraryPolynomial(Number9Large[] coefficients, Number9Large[] exponents) {
         Number9Large result = null;
         for (int i = 0; i < coefficients.length; i++) {
-            Number9Large termValue = coefficients[i].multiplyIterative(this.powIterative(exponents[i]));
+            Number9Large termValue = coefficients[i].multiplyIterative(this.pow(exponents[i]));
             result = result == null ? termValue : result.addIterative(termValue);
         }
         return result;
     }
 
     /**
-     * Returns a string representation of the Number9Large value in binary format, along with its decimal equivalent.
+     * Returns a string representation of the {@code Number9Large} value in binary
+     * format, along with its decimal equivalent.
+     * This may be useful for debugging and visualization purposes.
      */
     @Override
     public String toString() {
-        return Utils.toBinaryString_helper(this) + " (decimal: " + Utils.toDecimalString_helper(this) + ")";
+        return Utils.n9lToBinaryString(this) + " (decimal: " + Utils.n9lToDecimalString(this) + ")";
     }
 }

@@ -10,6 +10,8 @@ public class Main {
      * @param args program arguments, currently ignored
      */
     public static void main(String[] args) {
+
+        // remove all this for the final submission, this is just for testing purposes
         Number9Large a = Number9Large.fromLong(111);
         Number9Large b = Number9Large.fromLong(37);
         System.out.println("a: " + a);
@@ -25,7 +27,7 @@ public class Main {
         Number9Large product_rec = a.multiplyRecursive(b);
         System.out.println("Product (recursive): " + product_rec);
 
-        Number9Large fastexp = a.powIterative(b);
+        Number9Large fastexp = a.pow(b);
         System.out.println("Fast exponentiation (iterative): " + fastexp);
 
         Number9Large[] coefficients = {

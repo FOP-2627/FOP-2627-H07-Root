@@ -3,7 +3,13 @@ package h07;
 import java.util.ArrayList;
 
 public class Utils {
-    public static String toBinaryString_helper(Number9Large number) {
+    /**
+     * Converts a Number9Large instance to its binary string representation.
+     * 
+     * @param number the Number9Large instance to convert
+     * @return the binary string representation
+     */
+    public static String n9lToBinaryString(Number9Large number) {
         Number9Large iter = number;
         StringBuilder sb = new StringBuilder();
         while (iter != null) {
@@ -13,7 +19,21 @@ public class Utils {
         return sb.reverse().toString();
     }
 
-    public static String toDecimalString_helper(Number9Large number) {
+    /**
+     * Converts a Number9Large instance to its decimal string representation.
+     * using the double-and-add method for binary to decimal conversion.
+     * 
+     * @param number the Number9Large instance to convert
+     * @return the decimal string representation
+     * @implNote This method is sub optimal as it uses the actual string to
+     *           represent the decimal number and do the conversion, however
+     *           Number9Large is not designed to handle decimal numbers, and does
+     *           not provide long division for modulus operations required for
+     *           decimal conversions. Therefore this method provides a workaround to
+     *           convert the binary representation to decimal without relying on
+     *           Number9Large's internal representation.
+     */
+    public static String n9lToDecimalString(Number9Large number) {
         if (number == null) {
             return "0";
         }
@@ -39,7 +59,12 @@ public class Utils {
         return decimalStr;
     }
 
-    // Helper to double a string representation of a decimal number
+    /**
+     * Helper method to double a string representation of a decimal number.
+     * 
+     * @param s string representation of a decimal number
+     * @return string representation of the doubled decimal number
+     */
     private static String doubleDecimalString(String s) {
         StringBuilder sb = new StringBuilder();
         int carry = 0;
@@ -54,7 +79,12 @@ public class Utils {
         return sb.reverse().toString();
     }
 
-    // Helper to add 1 to a string representation of a decimal number
+    /**
+     * Helper method to add one to a string representation of a decimal number.
+     * 
+     * @param s string representation of a decimal number
+     * @return string representation of the decimal number after adding one
+     */
     private static String addOneToDecimalString(String s) {
         StringBuilder sb = new StringBuilder();
         int carry = 1;
@@ -68,5 +98,4 @@ public class Utils {
         }
         return sb.reverse().toString();
     }
-
 }
