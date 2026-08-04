@@ -39,8 +39,8 @@ public class H07_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H7.2.1 | Addition rekursiv")
         .addChildCriteria(
             criterion("Der Rekursionsanker wurde korrekt implementiert", 1),
-            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 1),
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wird für Bitfolgen mit gleicher Länge das korrekte Ergebnis zurückgegeben", 1),
+            criterion("Es wird für Bitfolgen mit unterschiedlicher Länge das korrekte Ergebnis zurückgegeben", 2),
             criterion("Es wurden Schleifen verwendet", -3)
         ).minPoints(0)
         .build();
@@ -49,8 +49,8 @@ public class H07_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H7.2.2 | Addition iterativ")
         .addChildCriteria(
             criterion("Der Schleifenabbruch wurde korrekt implementiert", 1),
-            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 2),
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wird für Bitfolgen mit gleicher Länge das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wird für Bitfolgen mit unterschiedlicher Länge das korrekte Ergebnis zurückgegeben", 2),
             criterion("Es wurde Rekursion verwendet", -4)
         ).minPoints(0)
         .build();
@@ -59,8 +59,8 @@ public class H07_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H7.2.3 | Multiplikation rekursiv")
         .addChildCriteria(
             criterion("Der Rekursionsanker wurde korrekt implementiert", 1),
-            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 1),
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wird für Bitfolgen mit gleicher Länge das korrekte Ergebnis zurückgegeben", 1),
+            criterion("Es wird für Bitfolgen mit unterschiedlicher Länge das korrekte Ergebnis zurückgegeben", 2),
             criterion("Es wurden Schleifen verwendet", -3)
         ).minPoints(0)
         .build();
@@ -69,8 +69,8 @@ public class H07_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H7.2.4 | Multiplikation iterativ")
         .addChildCriteria(
             criterion("Der Schleifenabbruch wurde korrekt implementiert", 1),
-            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 2),
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wird für Bitfolgen mit gleicher Länge das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wird für Bitfolgen mit unterschiedlicher Länge das korrekte Ergebnis zurückgegeben", 2),
             criterion("Es wurde Rekursion verwendet", -4)
         ).minPoints(0)
         .build();
@@ -78,8 +78,9 @@ public class H07_RubricProviderPrivate implements RubricProvider {
     private static final Criterion H7_2_5 = Criterion.builder()
         .shortDescription("H7.2.5 | Berechnung von Polynomen")
         .addChildCriteria(
-            criterion("Der Schleifenabbruch wurde korrekt implementiert", 2),
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 3)
+            criterion("Der Schleifenabbruch wurde korrekt implementiert", 1),
+            criterion("Es wird für Bitfolgen mit gleicher Länge das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wird für Bitfolgen mit unterschiedlicher Länge das korrekte Ergebnis zurückgegeben", 2)
         ).build();
 
     private static final Criterion H7_2 = Criterion.builder()
