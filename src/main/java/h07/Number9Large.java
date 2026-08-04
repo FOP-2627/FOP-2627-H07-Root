@@ -126,6 +126,12 @@ public class Number9Large {
         return new Number9Large(sum, next);
     }
 
+    /**
+     * Adds two {@code Number9Large} values recursively.
+     *
+     * @param other the second number
+     * @return the sum of the two numbers
+     */
     @StudentImplementationRequired
     public Number9Large addRecursive(Number9Large other) {
         return addRecursiveHelper(this, other, false);
@@ -207,31 +213,6 @@ public class Number9Large {
     }
 
     /**
-     * Multiplies two {@code Number9Large} values iteratively, using the
-     * shift-and-add method.
-     *
-     * @param other the number to multiply with
-     * @return the product of the two numbers
-     */
-    @StudentImplementationRequired
-    public Number9Large multiplyIterative(Number9Large other) {
-        Number9Large multiplier = other;
-        Number9Large multiplicand = this;
-
-        Number9Large result = null;
-        while (multiplier != null) {
-            if (multiplier.bit) {
-                result = result == null ? multiplicand
-                        : addRecursiveHelper(result, multiplicand, false);
-            }
-            multiplicand = shiftLeft(multiplicand);
-            multiplier = shiftRight(multiplier);
-        }
-
-        return result;
-    }
-
-    /**
      * A recursive helper method to multiply two {@code Number9Large} values, using
      * the shift-and-add method.
      *
@@ -265,6 +246,31 @@ public class Number9Large {
     @StudentImplementationRequired
     public Number9Large multiplyRecursive(Number9Large other) {
         return multiplyRecursiveHelper(this, other);
+    }
+
+    /**
+     * Multiplies two {@code Number9Large} values iteratively, using the
+     * shift-and-add method.
+     *
+     * @param other the number to multiply with
+     * @return the product of the two numbers
+     */
+    @StudentImplementationRequired
+    public Number9Large multiplyIterative(Number9Large other) {
+        Number9Large multiplier = other;
+        Number9Large multiplicand = this;
+
+        Number9Large result = null;
+        while (multiplier != null) {
+            if (multiplier.bit) {
+                result = result == null ? multiplicand
+                    : addRecursiveHelper(result, multiplicand, false);
+            }
+            multiplicand = shiftLeft(multiplicand);
+            multiplier = shiftRight(multiplier);
+        }
+
+        return result;
     }
 
     /**
