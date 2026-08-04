@@ -1,0 +1,99 @@
+package h04;
+
+import org.sourcegrade.jagr.api.rubric.Criterion;
+import org.sourcegrade.jagr.api.rubric.Rubric;
+import org.sourcegrade.jagr.api.rubric.RubricProvider;
+
+import static org.tudalgo.algoutils.tutor.general.jagr.RubricUtils.criterion;
+
+public class H07_RubricProviderPrivate implements RubricProvider {
+
+    private static final Criterion H7_1_1 = Criterion.builder()
+        .shortDescription("H7.1.1 | n Fakultät")
+        .addChildCriteria(
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 1),
+            criterion("Es wurde der Bedingungsoperator verwendet", 1),
+            criterion("Der Methodenrumpf besteht nur aus einem return Statement", 1)
+        ).build();
+
+    private static final Criterion H7_1_2 = Criterion.builder()
+        .shortDescription("H7.1.2 | Exponentialfunktion")
+        .addChildCriteria(
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 1),
+            criterion("Es wurde der Bedingungsoperator verwendet", 1),
+            criterion("Der Methodenrumpf besteht nur aus einem return Statement", 1)
+        ).build();
+
+    private static final Criterion H7_1_3 = Criterion.builder()
+        .shortDescription("H7.1.2 | erweiterte Potenzfunktion")
+        .addChildCriteria(
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 3)
+        ).build();
+
+    private static final Criterion H7_1 = Criterion.builder()
+        .shortDescription("H7.1 | Berechnungen mit Racket")
+        .addChildCriteria(H7_1_1, H7_1_2, H7_1_3)
+        .build();
+
+    private static final Criterion H7_2_1 = Criterion.builder()
+        .shortDescription("H7.2.1 | Addition rekursiv")
+        .addChildCriteria(
+            criterion("Der Rekursionsanker wurde korrekt implementiert", 1),
+            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 1),
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wurden Schleifen verwendet", -3)
+        ).minPoints(0)
+        .build();
+
+    private static final Criterion H7_2_2 = Criterion.builder()
+        .shortDescription("H7.2.2 | Addition iterativ")
+        .addChildCriteria(
+            criterion("Der Schleifenabbruch wurde korrekt implementiert", 1),
+            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 2),
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wurde Rekursion verwendet", -4)
+        ).minPoints(0)
+        .build();
+
+    private static final Criterion H7_2_3 = Criterion.builder()
+        .shortDescription("H7.2.3 | Multiplikation rekursiv")
+        .addChildCriteria(
+            criterion("Der Rekursionsanker wurde korrekt implementiert", 1),
+            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 1),
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wurden Schleifen verwendet", -3)
+        ).minPoints(0)
+        .build();
+
+    private static final Criterion H7_2_4 = Criterion.builder()
+        .shortDescription("H7.2.4 | Multiplikation iterativ")
+        .addChildCriteria(
+            criterion("Der Schleifenabbruch wurde korrekt implementiert", 1),
+            criterion("Bitfolgen mit unterschiedlicher länge werden korrekt behandelt", 2),
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 2),
+            criterion("Es wurde Rekursion verwendet", -4)
+        ).minPoints(0)
+        .build();
+
+    private static final Criterion H7_2_5 = Criterion.builder()
+        .shortDescription("H7.2.5 | Berechnung von Polynomen")
+        .addChildCriteria(
+            criterion("Der Schleifenabbruch wurde korrekt implementiert", 2),
+            criterion("Es wird das korrekte Ergebnis zurückgegeben", 3)
+        ).build();
+
+    private static final Criterion H7_2 = Criterion.builder()
+        .shortDescription("H7.2 | riesige Zahlen")
+        .addChildCriteria(H7_2_1, H7_2_2, H7_2_3, H7_2_4, H7_2_5)
+        .build();
+
+    private static final Rubric RUBRIC = Rubric.builder()
+        .title("H7 | Berechnungen mit Racket")
+        .addChildCriteria(H7_1, H7_2)
+        .build();
+
+    @Override
+    public Rubric getRubric() {
+        return RUBRIC;
+    }
+}
