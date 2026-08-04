@@ -5,7 +5,7 @@ import org.tudalgo.algoutils.student.annotation.*;
 /**
  * A class representing a large number using a linked list of bits.
  */
-public class Number9Large {
+public class BigNumber {
     /**
      * The bit value of this node, if this is the root node it is the least
      * significant bit (LSB first).
@@ -17,7 +17,7 @@ public class Number9Large {
      * significant bit of the number, ensuring no leading 0's exist in the number
      */
     @DoNotTouch
-    public Number9Large nextBits;
+    public BigNumber nextBits;
 
     /**
      * Constructor creating a {@code Number9Large} node with a specified bit value.
@@ -25,7 +25,7 @@ public class Number9Large {
      * @param bit the bit value of this node
      */
     @DoNotTouch
-    public Number9Large(boolean bit) {
+    public BigNumber(boolean bit) {
         this.bit = bit;
         this.nextBits = null;
     }
@@ -38,7 +38,7 @@ public class Number9Large {
      * @param nextBits the next more significant bit in this number
      */
     @DoNotTouch
-    public Number9Large(boolean bit, Number9Large nextBits) {
+    public BigNumber(boolean bit, BigNumber nextBits) {
         this.bit = bit;
         this.nextBits = nextBits;
     }
@@ -65,14 +65,14 @@ public class Number9Large {
      * @return the generated {@code Number9Large} value
      */
     @DoNotTouch
-    public static Number9Large fromLong(long value) {
+    public static BigNumber fromLong(long value) {
         int indexOfValueMSB = 63;
         while (indexOfValueMSB >= 0 && !getBit(value, indexOfValueMSB)) {
             indexOfValueMSB--;
         }
-        Number9Large bigNumber = null;
+        BigNumber bigNumber = null;
         for (int i = indexOfValueMSB; i >= 0; i--) {
-            bigNumber = new Number9Large(getBit(value, i), bigNumber);
+            bigNumber = new BigNumber(getBit(value, i), bigNumber);
         }
         return bigNumber;
     }
@@ -89,7 +89,7 @@ public class Number9Large {
     public long toLong() {
         long result = 0;
         int position = 0;
-        Number9Large iter = this;
+        BigNumber iter = this;
         while (iter != null) {
             if (iter.bit) {
                 result |= (1L << position);
@@ -109,21 +109,21 @@ public class Number9Large {
      * @return the sum of the two numbers
      */
     @SolutionOnly
-    private static Number9Large addRecursiveHelper(Number9Large a, Number9Large b, boolean carry) {
+    private static BigNumber addRecursiveHelper(BigNumber a, BigNumber b, boolean carry) {
         if (a == null && b == null) {
-            return carry ? new Number9Large(true) : null;
+            return carry ? new BigNumber(true) : null;
         }
         boolean bitA = a != null ? a.bit : false;
         boolean bitB = b != null ? b.bit : false;
         boolean sum = bitA ^ bitB ^ carry;
         boolean newCarry = (bitA && bitB) || (bitA && carry) || (bitB && carry);
 
-        Number9Large next = addRecursiveHelper(
+        BigNumber next = addRecursiveHelper(
                 a != null ? a.nextBits : null,
                 b != null ? b.nextBits : null,
                 newCarry);
 
-        return new Number9Large(sum, next);
+        return new BigNumber(sum, next);
     }
 
     /**
@@ -133,7 +133,7 @@ public class Number9Large {
      * @return the sum of the two numbers
      */
     @StudentImplementationRequired
-    public Number9Large addRecursive(Number9Large other) {
+    public BigNumber addRecursive(BigNumber other) {
         return addRecursiveHelper(this, other, false);
     }
 
@@ -144,15 +144,15 @@ public class Number9Large {
      * @return the sum of the two numbers
      */
     @StudentImplementationRequired
-    public Number9Large addIterative(Number9Large other) {
+    public BigNumber addIterative(BigNumber other) {
         // note for task iterative, the tail, aka nextBits must be modified unlike with
         // recursion where its immutable
 
-        Number9Large resultHead = null;
-        Number9Large resultTail = null;
+        BigNumber resultHead = null;
+        BigNumber resultTail = null;
 
-        Number9Large a_iter = this;
-        Number9Large b_iter = other;
+        BigNumber a_iter = this;
+        BigNumber b_iter = other;
 
         boolean carry = false;
 
@@ -165,7 +165,7 @@ public class Number9Large {
             boolean sum = bitA ^ bitB ^ carry;
             boolean newCarry = (bitA && bitB) || (bitA && carry) || (bitB && carry);
 
-            Number9Large newNode = new Number9Large(sum);
+            BigNumber newNode = new BigNumber(sum);
             if (resultHead == null) {
                 resultHead = newNode;
                 resultTail = newNode;
@@ -192,8 +192,8 @@ public class Number9Large {
      * @return the shifted number
      */
     @SolutionOnly
-    private static Number9Large shiftLeft(Number9Large number) {
-        return new Number9Large(false, number);
+    private static BigNumber shiftLeft(BigNumber number) {
+        return new BigNumber(false, number);
     }
 
     /**
@@ -205,7 +205,7 @@ public class Number9Large {
      * @return the shifted number
      */
     @SolutionOnly
-    private static Number9Large shiftRight(Number9Large number) {
+    private static BigNumber shiftRight(BigNumber number) {
         if (number == null) {
             return null;
         }
@@ -221,12 +221,12 @@ public class Number9Large {
      * @return the product of the two numbers
      */
     @SolutionOnly
-    private static Number9Large multiplyRecursiveHelper(Number9Large multiplicand, Number9Large multiplier) {
+    private static BigNumber multiplyRecursiveHelper(BigNumber multiplicand, BigNumber multiplier) {
         if (multiplier == null) {
             return null;
         }
 
-        Number9Large partialProduct = multiplier.bit ? multiplicand : null;
+        BigNumber partialProduct = multiplier.bit ? multiplicand : null;
 
         return addRecursiveHelper(partialProduct,
                 shiftLeft(
@@ -244,7 +244,7 @@ public class Number9Large {
      * @return the product of the two numbers
      */
     @StudentImplementationRequired
-    public Number9Large multiplyRecursive(Number9Large other) {
+    public BigNumber multiplyRecursive(BigNumber other) {
         return multiplyRecursiveHelper(this, other);
     }
 
@@ -256,11 +256,11 @@ public class Number9Large {
      * @return the product of the two numbers
      */
     @StudentImplementationRequired
-    public Number9Large multiplyIterative(Number9Large other) {
-        Number9Large multiplier = other;
-        Number9Large multiplicand = this;
+    public BigNumber multiplyIterative(BigNumber other) {
+        BigNumber multiplier = other;
+        BigNumber multiplicand = this;
 
-        Number9Large result = null;
+        BigNumber result = null;
         while (multiplier != null) {
             if (multiplier.bit) {
                 result = result == null ? multiplicand
@@ -281,11 +281,11 @@ public class Number9Large {
      * @return the result of raising the base to the power of the exponent
      */
     @DoNotTouch
-    public Number9Large pow(Number9Large exponent) {
-        Number9Large base = this;
-        Number9Large result = new Number9Large(true); // Initialize result as 1
+    public BigNumber pow(BigNumber exponent) {
+        BigNumber base = this;
+        BigNumber result = new BigNumber(true); // Initialize result as 1
 
-        Number9Large expIter = exponent;
+        BigNumber expIter = exponent;
 
         while (expIter != null) {
             if (expIter.bit) {
@@ -310,10 +310,10 @@ public class Number9Large {
      *         polynomial
      */
     @StudentImplementationRequired
-    public Number9Large evaluateArbitraryPolynomial(Number9Large[] coefficients, Number9Large[] exponents) {
-        Number9Large result = null;
+    public BigNumber evaluateArbitraryPolynomial(BigNumber[] coefficients, BigNumber[] exponents) {
+        BigNumber result = null;
         for (int i = 0; i < coefficients.length; i++) {
-            Number9Large termValue = coefficients[i].multiplyIterative(this.pow(exponents[i]));
+            BigNumber termValue = coefficients[i].multiplyIterative(this.pow(exponents[i]));
             result = result == null ? termValue : result.addIterative(termValue);
         }
         return result;

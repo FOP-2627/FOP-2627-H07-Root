@@ -11,12 +11,12 @@ import org.tudalgo.algoutils.student.annotation.*;
 public class Utils {
     /**
      * Converts a Number9Large instance to its binary string representation.
-     * 
+     *
      * @param number the Number9Large instance to convert
      * @return the binary string representation
      */
-    public static String n9lToBinaryString(Number9Large number) {
-        Number9Large iter = number;
+    public static String n9lToBinaryString(BigNumber number) {
+        BigNumber iter = number;
         StringBuilder sb = new StringBuilder();
         while (iter != null) {
             sb.append(iter.bit ? '1' : '0');
@@ -28,7 +28,7 @@ public class Utils {
     /**
      * Converts a Number9Large instance to its decimal string representation.
      * using the double-and-add method for binary to decimal conversion.
-     * 
+     *
      * @param number the Number9Large instance to convert
      * @return the decimal string representation
      * @implNote This method is sub optimal as it uses the actual string to
@@ -39,14 +39,14 @@ public class Utils {
      *           convert the binary representation to decimal without relying on
      *           Number9Large's internal representation.
      */
-    public static String n9lToDecimalString(Number9Large number) {
+    public static String n9lToDecimalString(BigNumber number) {
         if (number == null) {
             return "0";
         }
 
         // Convert the linked list into a standard array or list to read from MSB to LSB
         ArrayList<Boolean> bits = new java.util.ArrayList<>();
-        Number9Large iter = number;
+        BigNumber iter = number;
         while (iter != null) {
             bits.add(iter.bit);
             iter = iter.nextBits;
@@ -67,7 +67,7 @@ public class Utils {
 
     /**
      * Helper method to double a string representation of a decimal number.
-     * 
+     *
      * @param s string representation of a decimal number
      * @return string representation of the doubled decimal number
      */
@@ -87,7 +87,7 @@ public class Utils {
 
     /**
      * Helper method to add one to a string representation of a decimal number.
-     * 
+     *
      * @param s string representation of a decimal number
      * @return string representation of the decimal number after adding one
      */
