@@ -62,7 +62,7 @@ public class Calculations {
      * @param a the number to approximate the power of
      * @param x the degree of the power
      * @param n the precision of the approximation
-     * @return
+     * @return approximation of the xth power of a
      */
     @StudentImplementationRequired
     public static double extendedPow(double a, double x, int n) {
