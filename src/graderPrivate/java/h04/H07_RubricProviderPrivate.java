@@ -1,6 +1,7 @@
 package h04;
 
 import org.sourcegrade.jagr.api.rubric.Criterion;
+import org.sourcegrade.jagr.api.rubric.JUnitTestRef;
 import org.sourcegrade.jagr.api.rubric.Rubric;
 import org.sourcegrade.jagr.api.rubric.RubricProvider;
 
@@ -11,23 +12,37 @@ public class H07_RubricProviderPrivate implements RubricProvider {
     private static final Criterion H7_1_1 = Criterion.builder()
         .shortDescription("H7.1.1 | n Fakultät")
         .addChildCriteria(
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 1),
-            criterion("Es wurde der Bedingungsoperator verwendet", 1),
-            criterion("Der Methodenrumpf besteht nur aus einem return Statement", 1)
+            criterion("Es wird das korrekte Ergebnis zurückgegeben",
+                1,
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testFactorialCorrectResult"))),
+            criterion("Es wurde der Bedingungsoperator verwendet",
+            1,
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testFactorialTernaryOperator"))),
+            criterion("Der Methodenrumpf besteht nur aus einem return Statement",
+                1,
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testFactorialOneStatement")))
         ).build();
 
     private static final Criterion H7_1_2 = Criterion.builder()
         .shortDescription("H7.1.2 | Exponentialfunktion")
         .addChildCriteria(
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 1),
-            criterion("Es wurde der Bedingungsoperator verwendet", 1),
-            criterion("Der Methodenrumpf besteht nur aus einem return Statement", 1)
+            criterion("Es wird das korrekte Ergebnis zurückgegeben",
+                1,
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxECorrectResult"))),
+            criterion("Es wurde der Bedingungsoperator verwendet",
+                1,
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxETernaryOperator"))),
+            criterion("Der Methodenrumpf besteht nur aus einem return Statement",
+                1,
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxEOneStatement")))
         ).build();
 
     private static final Criterion H7_1_3 = Criterion.builder()
-        .shortDescription("H7.1.2 | erweiterte Potenzfunktion")
+        .shortDescription("H7.1.3 | erweiterte Potenzfunktion")
         .addChildCriteria(
-            criterion("Es wird das korrekte Ergebnis zurückgegeben", 3)
+            criterion("Es wird das korrekte Ergebnis zurückgegeben",
+                3,
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testExtendedPow")))
         ).build();
 
     private static final Criterion H7_1 = Criterion.builder()
