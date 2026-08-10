@@ -1,6 +1,5 @@
-package h04;
+package h07;
 
-import h07.Calculations;
 import org.junit.jupiter.api.Test;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 import org.tudalgo.algoutils.tutor.general.SpoonUtils;

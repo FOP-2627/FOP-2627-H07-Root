@@ -1,4 +1,4 @@
-package h04;
+package h07;
 
 import org.sourcegrade.jagr.api.rubric.Criterion;
 import org.sourcegrade.jagr.api.rubric.JUnitTestRef;
