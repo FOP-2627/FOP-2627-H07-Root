@@ -126,9 +126,15 @@ public class H07_RubricProviderPrivate implements RubricProvider {
     private static final Criterion H7_2_5 = Criterion.builder()
         .shortDescription("H7.2.5 | Berechnung von Polynomen")
         .addChildCriteria(
-            criterion("Der Schleifenabbruch wurde korrekt implementiert", 1),
-            criterion("Es wird für Bitfolgen mit gleicher Länge das korrekte Ergebnis zurückgegeben", 2),
-            criterion("Es wird für Bitfolgen mit unterschiedlicher Länge das korrekte Ergebnis zurückgegeben", 2)
+            criterion("Der Schleifenabbruch wurde korrekt implementiert",
+                1,
+                JUnitTestRef.ofMethod(() -> BigNumberTest.class.getDeclaredMethod("testPolynomenLoopInterruption"))),
+            criterion("Es wird für Bitfolgen mit gleicher Länge das korrekte Ergebnis zurückgegeben",
+                2,
+                JUnitTestRef.ofMethod(() -> BigNumberTest.class.getDeclaredMethod("testPolynomenBitSequencesSame"))),
+            criterion("Es wird für Bitfolgen mit unterschiedlicher Länge das korrekte Ergebnis zurückgegeben",
+                2,
+                JUnitTestRef.ofMethod(() -> BigNumberTest.class.getDeclaredMethod("testPolynomenBitSequencesDifferent")))
         ).build();
 
     private static final Criterion H7_2 = Criterion.builder()

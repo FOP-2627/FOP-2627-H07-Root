@@ -473,4 +473,125 @@ public class BigNumberTest {
 
 
     // H7.2.5: Berechnung von Polynomen
+    @Test
+    public void testPolynomenLoopInterruption() {
+        BigNumber result = new BigNumber(false);
+        BigNumber[] coefficients  = new BigNumber[]{};
+        BigNumber[] exponents  = new BigNumber[]{};
+
+        assertNull(result.evaluateArbitraryPolynomial(coefficients,exponents), emptyContext(), r -> "The loop termination was not implemented correctly");
+    }
+
+    @Test
+    public void testPolynomenBitSequencesSame() {
+        BigNumber x = new BigNumber(
+            true,
+            new BigNumber(true)
+        ); // 3
+
+        BigNumber[] coefficients = {
+            new BigNumber(true),        // 1
+            new BigNumber(
+                false,
+                new BigNumber(true)
+            )                               // 2
+        };
+
+        BigNumber[] exponents = {
+            new BigNumber(false),       // 0
+            new BigNumber(
+                false,
+                new BigNumber(true)
+            )                               // 2
+        };
+
+        BigNumber expected = new BigNumber(
+            true,
+            new BigNumber(
+                true,
+                new BigNumber(
+                    false,
+                    new BigNumber(
+                        false,
+                        new BigNumber(true)
+                    )
+                )
+            )
+        ); // 19 = 10011
+
+        BigNumber actual =
+            x.evaluateArbitraryPolynomial(coefficients, exponents);
+
+        assertEquals(
+            expected.toString(),
+            actual.toString(),
+            emptyContext(),
+            r -> "The polynomial evaluation with equally sized bit sequences is incorrect"
+        );
+    }
+
+    @Test
+    public void testPolynomenBitSequencesDifferent() {
+        BigNumber x = new BigNumber(
+            true,
+            new BigNumber(true)
+        ); // 3
+
+        BigNumber[] coefficients = {
+            new BigNumber(true),        // 1
+            new BigNumber(
+                false,
+                new BigNumber(true)
+            ),                              // 2
+            new BigNumber(
+                true,
+                new BigNumber(
+                    false,
+                    new BigNumber(true)
+                )
+            )                               // 5
+        };
+
+        BigNumber[] exponents = {
+            new BigNumber(false),       // 0
+            new BigNumber(true),        // 1
+            new BigNumber(
+                true,
+                new BigNumber(true)
+            )                              // 3
+        };
+
+        BigNumber expected = new BigNumber(
+            false,
+            new BigNumber(
+                true,
+                new BigNumber(
+                    true,
+                    new BigNumber(
+                        true,
+                        new BigNumber(
+                            false,
+                            new BigNumber(
+                                false,
+                                new BigNumber(
+                                    false,
+                                    new BigNumber(true)
+                                )
+                            )
+                        )
+                    )
+                )
+            )
+        ); // 142 = 10001110
+
+        BigNumber actual =
+            x.evaluateArbitraryPolynomial(coefficients, exponents);
+
+        assertEquals(
+            expected.toString(),
+            actual.toString(),
+            emptyContext(),
+            r -> "The polynomial evaluation with differently sized bit sequences is incorrect"
+        );
+    }
 }
