@@ -264,7 +264,7 @@ public class BigNumber {
         while (multiplier != null) {
             if (multiplier.bit) {
                 result = result == null ? multiplicand
-                    : addRecursiveHelper(result, multiplicand, false);
+                    : result.addIterative(multiplicand);
             }
             multiplicand = shiftLeft(multiplicand);
             multiplier = shiftRight(multiplier);
