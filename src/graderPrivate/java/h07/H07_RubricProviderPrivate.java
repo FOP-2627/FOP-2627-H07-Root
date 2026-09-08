@@ -28,13 +28,13 @@ public class H07_RubricProviderPrivate implements RubricProvider {
         .addChildCriteria(
             criterion("Es wird das korrekte Ergebnis zurückgegeben",
                 1,
-                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxECorrectResult"))),
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxExpCorrectResult"))),
             criterion("Es wurde der Bedingungsoperator verwendet",
                 1,
-                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxETernaryOperator"))),
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxExpTernaryOperator"))),
             criterion("Der Methodenrumpf besteht nur aus einem return Statement",
                 1,
-                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxEOneStatement")))
+                JUnitTestRef.ofMethod(() -> CalculationsTest.class.getDeclaredMethod("testApproxExpOneStatement")))
         ).build();
 
     private static final Criterion H7_1_3 = Criterion.builder()

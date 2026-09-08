@@ -84,30 +84,31 @@ public class CalculationsTest {
 
     // H7.1.2: Exponentialfunktion
     @Test
-    public void testApproxECorrectResult() {
+    public void testApproxExpCorrectResult() {
         try {
-            double calc = Calculations.approxE(22);
+            double calc = Calculations.approxExp(22,2);
 
             Context ctx = contextBuilder()
-                .add("n", 22)
-                .add("Expected ", 2.7182818284590455)
+                .add("x", 22)
+                .add("n", 2)
+                .add("Expected ", 265.0)
                 .add("Actual", calc)
                 .build();
 
-            assertEquals(2.7182818284590455, calc, ctx, r -> "The approxE method does not return the correct result");
+            assertEquals(265.0, calc, ctx, r -> "The approxE method does not return the correct result");
         } catch (Exception e) {
             fail(e, contextBuilder().add("Exception", e.getClass()).build(), r -> "approxE threw an unexpected exception");
         }
     }
 
     @Test
-    public void testApproxETernaryOperator() {
-        testTernaryOperator("approxE");
+    public void testApproxExpTernaryOperator() {
+        testTernaryOperator("approxExp");
     }
 
     @Test
-    public void testApproxEOneStatement() {
-        testOneStatement("approxE");
+    public void testApproxExpOneStatement() {
+        testOneStatement("approxExp");
     }
 
 

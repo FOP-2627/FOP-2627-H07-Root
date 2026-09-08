@@ -19,17 +19,6 @@ public class Calculations {
     }
 
     /**
-     * Approximates the value of e using a series expansion.
-     *
-     * @param n the number of terms to include in the approximation
-     * @return the approximate value of e
-     */
-    @StudentImplementationRequired
-    public static double approxE(int n) {
-        return n == 0 ? (double) 1 / factorial(n) : approxE(n - 1) + (double) 1 / factorial(n);
-    }
-
-    /**
      * Calculates the nth power of x, where n is an integer.
      * @param x the number to calculate the power of
      * @param n the degree of the power
