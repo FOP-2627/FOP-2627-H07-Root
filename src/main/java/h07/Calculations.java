@@ -13,7 +13,7 @@ public class Calculations {
      * @param value the value to calculate the factorial for
      * @return the factorial of the given value
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.1.1")
     public static long factorial(long value) {
         return value == 0 ? 1 : factorial(value - 1) * value;
     }
@@ -40,7 +40,7 @@ public class Calculations {
      * @param n the number of terms to include in the approximation
      * @return the approximate value of e
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.1.2")
     public static double approxExp(double x, int n) {
         return n == 0 ? pow(x, n) / factorial(n) : approxExp(x, n - 1) + pow(x, n) / factorial(n);
     }
@@ -53,7 +53,7 @@ public class Calculations {
      * @param n the precision of the approximation
      * @return approximation of the xth power of a
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.1.3")
     public static double extendedPow(double a, double x, int n) {
         return approxExp(x * StrictMath.log(a), n);
     }

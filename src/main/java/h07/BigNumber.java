@@ -132,7 +132,7 @@ public class BigNumber {
      * @param other the second number
      * @return the sum of the two numbers
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.2.1")
     public BigNumber addRecursive(BigNumber other) {
         return addRecursiveHelper(this, other, false);
     }
@@ -143,7 +143,7 @@ public class BigNumber {
      * @param other the second number
      * @return the sum of the two numbers
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.2.2")
     public BigNumber addIterative(BigNumber other) {
         // note for task iterative, the tail, aka nextBits must be modified unlike with
         // recursion where its immutable
@@ -243,7 +243,7 @@ public class BigNumber {
      * @param other the number to multiply with
      * @return the product of the two numbers
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.2.3")
     public BigNumber multiplyRecursive(BigNumber other) {
         return multiplyRecursiveHelper(this, other);
     }
@@ -255,7 +255,7 @@ public class BigNumber {
      * @param other the number to multiply with
      * @return the product of the two numbers
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.2.4")
     public BigNumber multiplyIterative(BigNumber other) {
         BigNumber multiplier = other;
         BigNumber multiplicand = this;
@@ -309,7 +309,7 @@ public class BigNumber {
      * @return a {@link BigNumber} representing the evaluated result of the
      *         polynomial
      */
-    @StudentImplementationRequired
+    @StudentImplementationRequired("H7.2.5")
     public BigNumber evaluateArbitraryPolynomial(BigNumber[] coefficients, BigNumber[] exponents) {
         BigNumber result = null;
         for (int i = 0; i < coefficients.length; i++) {
