@@ -4,15 +4,15 @@ import java.util.ArrayList;
 import org.tudalgo.algoutils.student.annotation.*;
 
 /**
- * A utility class providing methods to convert Number9Large instances to their
+ * A utility class providing methods to convert BigNumber instances to their
  * binary and decimal string representations.
  */
 @DoNotTouch
 public class Utils {
     /**
-     * Converts a Number9Large instance to its binary string representation.
+     * Converts a BigNumber instance to its binary string representation.
      *
-     * @param number the Number9Large instance to convert
+     * @param number the BigNumber instance to convert
      * @return the binary string representation
      */
     public static String n9lToBinaryString(BigNumber number) {
@@ -26,18 +26,18 @@ public class Utils {
     }
 
     /**
-     * Converts a Number9Large instance to its decimal string representation.
+     * Converts a BigNumber instance to its decimal string representation.
      * using the double-and-add method for binary to decimal conversion.
      *
-     * @param number the Number9Large instance to convert
+     * @param number the BigNumber instance to convert
      * @return the decimal string representation
      * @implNote This method is sub optimal as it uses the actual string to
      *           represent the decimal number and do the conversion, however
-     *           Number9Large is not designed to handle decimal numbers, and does
+     *           BigNumber is not designed to handle decimal numbers, and does
      *           not provide long division for modulus operations required for
      *           decimal conversions. Therefore this method provides a workaround to
      *           convert the binary representation to decimal without relying on
-     *           Number9Large's internal representation.
+     *           BigNumber's internal representation.
      */
     public static String n9lToDecimalString(BigNumber number) {
         if (number == null) {

@@ -20,7 +20,7 @@ public class BigNumber {
     public BigNumber nextBits;
 
     /**
-     * Constructor creating a {@code Number9Large} node with a specified bit value.
+     * Constructor creating a {@link BigNumber} node with a specified bit value.
      *
      * @param bit the bit value of this node
      */
@@ -31,7 +31,7 @@ public class BigNumber {
     }
 
     /**
-     * Constructor creating a {@code Number9Large} node with a specified bit value
+     * Constructor creating a {@link BigNumber} node with a specified bit value
      * and a reference to the next more significant bit.
      *
      * @param bit      the bit value of this node
@@ -45,7 +45,7 @@ public class BigNumber {
 
     /**
      * helper function to get the bit at a specific index of a long value
-     * used in the construction of a {@code Number9Large} value from a long value
+     * used in the construction of a {@link BigNumber} value from a long value
      *
      * @param value the long value to get the bit from
      * @param index the index of the bit to get, 0 is the least significant bit
@@ -57,12 +57,12 @@ public class BigNumber {
     }
 
     /**
-     * generates a {@code Number9Large} value from a long value, the msb of the long
-     * value will be the msb of the generated {@code Number9Large} value
-     * ensuring no leading 0's exist in the generated {@code Number9Large} value
+     * generates a {@link BigNumber} value from a long value, the msb of the long
+     * value will be the msb of the generated {@link BigNumber} value
+     * ensuring no leading 0's exist in the generated {@link BigNumber} value
      *
      * @param value the long value to convert
-     * @return the generated {@code Number9Large} value
+     * @return the generated {@link BigNumber} value
      */
     @DoNotTouch
     public static BigNumber fromLong(long value) {
@@ -78,10 +78,10 @@ public class BigNumber {
     }
 
     /**
-     * Converts this {@code Number9Large} value to a long value.
+     * Converts this {@link BigNumber} value to a long value.
      *
      * @return the long value representing the number
-     * @implNote This method assumes that the {@code Number9Large} value can be
+     * @implNote This method assumes that the {@link BigNumber} value can be
      *           represented within the range of a long. If the value exceeds this
      *           range, the result may be incorrect.
      */
@@ -101,7 +101,7 @@ public class BigNumber {
     }
 
     /**
-     * A recursive helper method to add two {@code Number9Large} values.
+     * A recursive helper method to add two {@link BigNumber} values.
      *
      * @param a     the first number
      * @param b     the second number
@@ -127,7 +127,7 @@ public class BigNumber {
     }
 
     /**
-     * Adds two {@code Number9Large} values recursively.
+     * Adds two {@link BigNumber} values recursively.
      *
      * @param other the second number
      * @return the sum of the two numbers
@@ -138,7 +138,7 @@ public class BigNumber {
     }
 
     /**
-     * Adds two {@code Number9Large} values iteratively.
+     * Adds two {@link BigNumber} values iteratively.
      *
      * @param other the second number
      * @return the sum of the two numbers
@@ -185,7 +185,7 @@ public class BigNumber {
     }
 
     /**
-     * Shifts the given {@code Number9Large} value to the left by one bit, by adding
+     * Shifts the given {@link BigNumber} value to the left by one bit, by adding
      * a new least significant bit (LSB) with a value of 0.
      *
      * @param number the number to shift
@@ -197,7 +197,7 @@ public class BigNumber {
     }
 
     /**
-     * Shifts the given {@code Number9Large} value to the right by one bit, by
+     * Shifts the given {@link BigNumber} value to the right by one bit, by
      * removing the least significant bit (LSB).
      * If the number is null, it returns null.
      *
@@ -213,7 +213,7 @@ public class BigNumber {
     }
 
     /**
-     * A recursive helper method to multiply two {@code Number9Large} values, using
+     * A recursive helper method to multiply two {@link BigNumber} values, using
      * the shift-and-add method.
      *
      * @param multiplicand the number to be multiplied
@@ -237,7 +237,7 @@ public class BigNumber {
     }
 
     /**
-     * Multiplies two {@code Number9Large} values recursively, using the
+     * Multiplies two {@link BigNumber} values recursively, using the
      * shift-and-add method.
      *
      * @param other the number to multiply with
@@ -249,7 +249,7 @@ public class BigNumber {
     }
 
     /**
-     * Multiplies two {@code Number9Large} values iteratively, using the
+     * Multiplies two {@link BigNumber} values iteratively, using the
      * shift-and-add method.
      *
      * @param other the number to multiply with
@@ -274,7 +274,7 @@ public class BigNumber {
     }
 
     /**
-     * Raises the current {@code Number9Large} value to the power of the specified
+     * Raises the current {@link BigNumber} value to the power of the specified
      * exponent.
      *
      * @param exponent the exponent to raise the base to
@@ -300,13 +300,13 @@ public class BigNumber {
 
     /**
      * Evaluates a polynomial with arbitrary coefficients and exponents at the
-     * current {@code Number9Large} value.
+     * current {@link BigNumber} value.
      *
-     * @param coefficients an array of {@code Number9Large} representing the
+     * @param coefficients an array of {@link BigNumber} representing the
      *                     coefficients of the polynomial
-     * @param exponents    an array of {@code Number9Large} representing the
+     * @param exponents    an array of {@link BigNumber} representing the
      *                     exponents of the polynomial
-     * @return a {@code Number9Large} representing the evaluated result of the
+     * @return a {@link BigNumber} representing the evaluated result of the
      *         polynomial
      */
     @StudentImplementationRequired
@@ -320,7 +320,7 @@ public class BigNumber {
     }
 
     /**
-     * Returns a string representation of the {@code Number9Large} value in binary
+     * Returns a string representation of the {@link BigNumber} value in binary
      * format, along with its decimal equivalent.
      * This may be useful for debugging and visualization purposes.
      */
