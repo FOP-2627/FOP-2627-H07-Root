@@ -51,7 +51,9 @@ public class CalculationsTest {
             ctx,
             r -> "The method body of ‘%s’ must consist of exactly one return statement.".formatted(methodName)
         );
-
+        if (statements.getFirst() instanceof CtReturn<?> ctReturn && ctReturn.getReturnedExpression().toString().contains("Student.crash")) {
+            fail(emptyContext(), r -> "not implemented");
+        }
     }
 
     // H7.1.1: n Fakultät
